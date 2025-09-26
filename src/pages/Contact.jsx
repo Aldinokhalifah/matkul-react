@@ -1,19 +1,24 @@
+import { Link, useLocation } from "react-router"
+
 export default function Contact() {
+    const location = useLocation();
+
+    const isActive = (path) => location.pathname === path;
     return(
         <>
           {/* Header */}
           <div className="container">
             <header className="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
-              <a href="/" className="d-flex align-items-center col-md-3 mb-2 mb-md-0 text-dark text-decoration-none">
+              <Link to="/" className="d-flex align-items-center col-md-3 mb-2 mb-md-0 text-dark text-decoration-none">
                 <i className="fa-solid fa-book-open fa-2xl" style={{color: "#FFD43B",}}></i>
                 <b>BookStore</b>
-              </a>
+              </Link>
 
               <ul className="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
-                <li><a href="#" className="nav-link px-2 link-primary">Home</a></li>
-                <li><a href="#" className="nav-link px-2 link-primary">Book</a></li>
-                <li><a href="#" className="nav-link px-2 link-primary">Team</a></li>
-                <li><a href="#" className="nav-link px-2 link-primary">Contact</a></li>
+                <li><Link to="/" className={`nav-link px-2 link-primary ${isActive('/') ? 'fw-bold link-warning' : ''}`}>Home</Link></li>
+                <li><Link to="/Book" className={`nav-link px-2 link-primary ${isActive('/Book') ? 'fw-bold link-warning' : ''}`}>Book</Link></li>
+                <li><Link to="/Team" className={`nav-link px-2 link-primary ${isActive('/Team') ? 'fw-bold link-warning' : ''}`}>Team</Link></li>
+                <li><Link to="/Contact" className={`nav-link px-2 link-primary ${isActive('/Contact') ? 'fw-bold link-warning' : ''}`}>Contact</Link></li>
               </ul>
 
               <div className="col-md-3 text-end">
@@ -82,13 +87,6 @@ export default function Contact() {
                         </p>
                     </div>
                     <div className="col-md-4 mb-3">
-                        <h5>Navigasi</h5>
-                        <ul className="list-unstyled">
-                        <li><a href="#" className="text-white text-decoration-none">Home</a></li>
-                        <li><a href="#" className="text-white text-decoration-none">Book</a></li>
-                        <li><a href="#" className="text-white text-decoration-none">Team</a></li>
-                        <li><a href="#" className="text-white text-decoration-none">Contact</a></li>
-                        </ul>
                     </div>
                     <div className="col-md-4 mb-3">
                         <h5>Ikuti Kami</h5>
