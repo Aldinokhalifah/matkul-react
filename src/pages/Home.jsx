@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router"
+import books from "../utils/books";
 
 export default function Home() {
     const location = useLocation();
@@ -47,7 +48,7 @@ export default function Home() {
                 </div>
             </div>
 
-            {/* Books */}
+            {/* Popular Books */}
             <div className="container px-4 py-5" id="custom-cards">
                 <h2 className="pb-2 border-bottom">Popular Books</h2>
 
@@ -114,6 +115,38 @@ export default function Home() {
                 </div>
             </div>
 
+            {/* Books */}
+            <div className="container px-2 py-5">
+                <h2 className="pb-2 border-bottom">Books</h2>
+                <div className="container my-4">
+                    <div className="row">
+                        {books.map((book, index) => (
+                        <div key={index} className="col-md-4 mb-4">
+                            <div className="card h-100 shadow-sm">
+                            <img 
+                                src={book.image} 
+                                alt={book.title} 
+                                className="card-img-top" 
+                                style={{ height: "200px", objectFit: "fill" }}
+                                loading="lazy"
+                            />
+                            <div className="card-body d-flex flex-column">
+                                <h5 className="card-title">{book.title || "Judul Buku"}</h5>
+                                <p className="card-text text-muted mb-1">
+                                {book.author || "Penulis"} • {book.year || "Tahun"}
+                                </p>
+                                <p className="card-text" style={{ fontSize: "0.9rem", flexGrow: 1 }}>
+                                {book.description || "Deskripsi singkat buku..."}
+                                </p>
+                                <a href="#" className="btn btn-primary btn-sm mt-auto">Detail</a>
+                            </div>
+                            </div>
+                        </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
             {/* Jumbotron */}
             <div className="p-5 mb-4 bg-light rounded-3">
                 <div className="container-fluid py-5">
@@ -122,7 +155,7 @@ export default function Home() {
                     Temukan ribuan koleksi buku dari berbagai kategori. Mulai dari novel, sejarah, sains, hingga buku pengembangan diri. 
                     Jelajahi dunia literasi dan tambah wawasan Anda dengan mudah di sini.
                     </p>
-                    <button className="btn btn-primary btn-lg" type="button">Jelajahi Koleksi</button>
+                    <Link to={"/Book"} className="btn btn-primary btn-lg" type="button">Jelajahi Koleksi</Link>
                 </div>
                 </div>
 
@@ -134,7 +167,7 @@ export default function Home() {
                         Dapatkan saran bacaan pilihan setiap minggu. Dari buku terbaru hingga karya klasik, 
                         kami hadirkan untuk menemani perjalanan literasi Anda.
                     </p>
-                    <button className="btn btn-outline-light" type="button">Lihat Rekomendasi</button>
+                    <Link to={"/Book"} className="btn btn-outline-light" type="button">Lihat Rekomendasi</Link>
                     </div>
                 </div>
                 <div className="col-md-6">
@@ -144,7 +177,7 @@ export default function Home() {
                         Simpan buku favorit Anda ke dalam daftar pribadi. Dengan fitur ini, Anda bisa dengan 
                         mudah melanjutkan membaca atau membeli kapan saja.
                     </p>
-                    <button className="btn btn-outline-secondary" type="button">Lihat Favorit</button>
+                    <Link to={"/Contact"} className="btn btn-outline-secondary" type="button">Lihat Favorit</Link>
                     </div>
                 </div>
             </div>
